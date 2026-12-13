@@ -100,6 +100,10 @@ class PermissionSeeder extends Seeder
             ['id' => 51, 'name' => 'device_block.view'],
             ['id' => 52, 'name' => 'device_block.manage'],
 
+            //greeting card
+            ['id' => 53, 'name' => 'greeting_card.view'],
+            ['id' => 54, 'name' => 'greeting_card.manage'],
+
         ];
         foreach ($permissions as $permission) {
             // Permission::create(['name' => $permission]);

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Website\GreetingCardController;
 use Illuminate\Support\Facades\Route;
 
 // Public website: translated content + RTL/LTR direction based on the visitor's
@@ -22,5 +23,15 @@ Route::middleware([
     \App\Http\Middleware\SetFrontendLocale::class,
     \App\Http\Middleware\PreventPublicMaintenanceForStaff::class,
 ])->group(function () {
-    Route::get('/', \App\Livewire\Website\Home\Home::class)->name('home');
+    // Home page = greeting card generator (Admin → Greeting Card).
+    Route::get('/', [GreetingCardController::class, 'index'])->name('home');
+});
+
+// Greeting card helpers. Card files exist only for social app browsers and expire after 1 hour.
+Route::prefix('greeting-card')->name('greeting.card.')->controller(GreetingCardController::class)->group(function () {
+    Route::post('/downloaded', 'track')->middleware('throttle:greeting-card-download')->name('downloaded');
+    Route::post('/file', 'store')->middleware('throttle:greeting-card-file')->name('file.store');
+    Route::get('/image/{token}', 'image')->middleware('throttle:60,1')->name('image');
+    Route::get('/download/{token}', 'download')->middleware('throttle:60,1')->name('download');
+    Route::get('/saved/{token}', 'saved')->middleware('throttle:60,1')->name('saved');
 });

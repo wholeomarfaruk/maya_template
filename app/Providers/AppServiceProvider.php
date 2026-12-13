@@ -9,8 +9,12 @@ use App\Events\UserRegistered;
 use App\Listeners\AuthActivityListener;
 use App\Listeners\NotificationEventListener;
 use App\Models\ActivityLog;
+use App\Models\GreetingCardEvent;
 use App\Models\Setting;
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
@@ -65,6 +69,7 @@ class AppServiceProvider extends ServiceProvider
             }
         });
         $this->configureMailFromSettings();
+        $this->configureGreetingCardRateLimits();
 
         // Admins must always be able to reach the panel to turn maintenance mode
         // back off — without this, enabling it via Site Settings locks everyone
@@ -113,6 +118,20 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(PasswordResetRequested::class, [$listener, 'handle']);
         Event::listen(OtpRequested::class,          [$listener, 'handle']);
         Event::listen(LoginDetected::class,         [$listener, 'handle']);
+    }
+
+    // Greeting card counters/uploads: limit per visitor (cookie), not per IP —
+    // mobile carriers put many users behind one IP (CGNAT).
+    protected function configureGreetingCardRateLimits(): void
+    {
+        $byVisitor = function (Request $request): string {
+            $visitor = $request->cookie(GreetingCardEvent::VISITOR_COOKIE);
+
+            return is_string($visitor) && $visitor !== '' ? 'v:' . $visitor : 'ip:' . $request->ip();
+        };
+        RateLimiter::for('greeting-card-download', fn (Request $request) => Limit::perMinute(20)->by($byVisitor($request)));
+        // Card uploads for social app browsers (stored for 1 hour).
+        RateLimiter::for('greeting-card-file', fn (Request $request) => Limit::perMinute(10)->by($byVisitor($request)));
     }
 
     // Migrations/seeders run before the settings table exists on a fresh

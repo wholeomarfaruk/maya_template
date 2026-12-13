@@ -10,9 +10,9 @@ class SettingsSeeder extends Seeder
     public function run(): void
     {
         $defaults = [
-            ['group' => 'general', 'key' => 'site_name',      'value' => 'Laravel Starter Kit', 'type' => 'text',    'label' => 'Site Name'],
+            ['group' => 'general', 'key' => 'site_name',      'value' => 'MAYA Foundation', 'type' => 'text',    'label' => 'Site Name'],
             ['group' => 'general', 'key' => 'site_short_name','value' => '',                    'type' => 'text',    'label' => 'Short Name'],
-            ['group' => 'general', 'key' => 'site_tagline',   'value' => '',                    'type' => 'text',    'label' => 'Site Tagline'],
+            ['group' => 'general', 'key' => 'site_tagline',   'value' => 'স্বপ্নের পথে দৌড়',                    'type' => 'text',    'label' => 'Site Tagline'],
             ['group' => 'general', 'key' => 'site_logo',        'value' => null, 'type' => 'file', 'label' => 'Logo (Normal)'],
             ['group' => 'general', 'key' => 'site_logo_black', 'value' => null, 'type' => 'file', 'label' => 'Logo (Black)'],
             ['group' => 'general', 'key' => 'site_logo_white', 'value' => null, 'type' => 'file', 'label' => 'Logo (White)'],
@@ -21,16 +21,16 @@ class SettingsSeeder extends Seeder
             // Kept for backward compatibility with pre-Localization-module installs; no longer read or written.
             ['group' => 'general', 'key' => 'language',       'value' => 'en',                  'type' => 'text',    'label' => 'Default Language (legacy)'],
 
-            ['group' => 'company', 'key' => 'company_name',          'value' => '', 'type' => 'text', 'label' => 'Company Name'],
-            ['group' => 'company', 'key' => 'company_legal_name',    'value' => '', 'type' => 'text', 'label' => 'Legal Name'],
+            ['group' => 'company', 'key' => 'company_name',          'value' => 'MAYA Foundation', 'type' => 'text', 'label' => 'Company Name'],
+            ['group' => 'company', 'key' => 'company_legal_name',    'value' => 'Manobik Amra Foundation', 'type' => 'text', 'label' => 'Legal Name'],
             ['group' => 'company', 'key' => 'company_logo',          'value' => null, 'type' => 'file', 'label' => 'Company Logo'],
             ['group' => 'company', 'key' => 'company_favicon',       'value' => null, 'type' => 'file', 'label' => 'Company Favicon'],
             ['group' => 'company', 'key' => 'company_email',         'value' => '', 'type' => 'text', 'label' => 'Email'],
             ['group' => 'company', 'key' => 'company_phone',         'value' => '', 'type' => 'text', 'label' => 'Phone'],
-            ['group' => 'company', 'key' => 'company_mobile',        'value' => '', 'type' => 'text', 'label' => 'Mobile'],
+            ['group' => 'company', 'key' => 'company_mobile',        'value' => '01711282701', 'type' => 'text', 'label' => 'Mobile'],
             ['group' => 'company', 'key' => 'company_website',       'value' => '', 'type' => 'text', 'label' => 'Website'],
-            ['group' => 'company', 'key' => 'company_address',       'value' => '', 'type' => 'text', 'label' => 'Address'],
-            ['group' => 'company', 'key' => 'company_city',          'value' => '', 'type' => 'text', 'label' => 'City'],
+            ['group' => 'company', 'key' => 'company_address',       'value' => 'Khoyerbaria S A R High School, Nandanpur, Santhia', 'type' => 'text', 'label' => 'Address'],
+            ['group' => 'company', 'key' => 'company_city',          'value' => 'Pabna', 'type' => 'text', 'label' => 'City'],
             ['group' => 'company', 'key' => 'company_state',         'value' => '', 'type' => 'text', 'label' => 'State'],
             ['group' => 'company', 'key' => 'company_country_id',    'value' => null, 'type' => 'text', 'label' => 'Country'],
             ['group' => 'company', 'key' => 'company_postal_code',   'value' => '', 'type' => 'text', 'label' => 'Postal Code'],
@@ -45,7 +45,7 @@ class SettingsSeeder extends Seeder
             ['group' => 'localization', 'key' => 'currency_symbol', 'value' => '৳',          'type' => 'text', 'label' => 'Currency Symbol'],
             ['group' => 'localization', 'key' => 'number_format',   'value' => '1,234.56',   'type' => 'text', 'label' => 'Number Format'],
 
-            ['group' => 'mail',    'key' => 'from_name',      'value' => 'Laravel Starter Kit', 'type' => 'text',    'label' => 'Mail From Name'],
+            ['group' => 'mail',    'key' => 'from_name',      'value' => 'MAYA Foundation', 'type' => 'text',    'label' => 'Mail From Name'],
             ['group' => 'mail',    'key' => 'from_address',   'value' => 'no-reply@example.com','type' => 'text',    'label' => 'Mail From Address'],
 
             ['group' => 'social',  'key' => 'facebook',       'value' => '',                    'type' => 'text',    'label' => 'Facebook URL'],

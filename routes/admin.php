@@ -17,6 +17,10 @@ Route::prefix('profiles')->name('profiles.')->group(function () {
     Route::get('/{profile}/edit', App\Livewire\Admin\Profiles\ProfileForm::class)->name('edit');
 });
 
+// Greeting card (public page is the home page "/")
+Route::get('/greeting-card', App\Livewire\Admin\GreetingCard\GreetingCardSettings::class)->name('greeting-card');
+Route::get('/greeting-card/stats', App\Livewire\Admin\GreetingCard\GreetingCardStats::class)->name('greeting-card.stats');
+
 // Profile and Settings
 Route::get('/profile', App\Livewire\Admin\Profile\Profile::class)->name('profile');
 Route::get('/settings', App\Livewire\Admin\Settings\Settings::class)->name('settings');

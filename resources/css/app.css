@@ -5,3 +5,14 @@
 [x-cloak] {
     display: none;
 }
+
+/* MAYA Foundation brand colours (from the Muktahar Beel Half Marathon poster) */
+@theme {
+    --color-maya-navy: #0f3169;
+    --color-maya-navy-dark: #0a2450;
+    --color-maya-orange: #ff7e00;
+    --color-maya-orange-dark: #e06d00;
+    --color-maya-cyan: #00befd;
+    --color-maya-sky: #9fdcff;
+    --font-bangla: "Hind Siliguri", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+}
